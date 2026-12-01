@@ -1,3 +1,3 @@
-trigger: action=(none) schedule=30 12 * * 1-5
-ET now:  2026-11-30 21:52 (postclose)
+trigger: action=(none) schedule=30 13 * * 1-5
+ET now:  2026-11-30 23:02 (postclose)
 nothing to do for this trigger - exiting clean
