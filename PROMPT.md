@@ -1,4 +1,4 @@
-# Signal request - BTC-USD - 2026-12-03 16:02 ET
+# Signal request - BTC-USD - 2026-12-04 16:04 ET
 
 You are producing ONE directional call for a personal, paper-traded research
 log. It will be scored against real option prices in 1 trading day(s).
@@ -7,30 +7,30 @@ That is intentional.
 
 ## Snapshot
 - Symbol: BTC-USD (crypto)
-- Spot: 52751.565
-- Previous close: 59955.42
-- Day change: -12.02%
+- Spot: 51167.755
+- Previous close: 53991.09
+- Day change: -5.23%
 - Data provider: coinbase
 - Session: 24h
-- Snapshot time (UTC): 2026-12-03T11:48:44+00:00
+- Snapshot time (UTC): 2026-12-04T16:11:46+00:00
 
 ## Recent closes
-- day -13: 58,814.99
-- day -12: 60,086.00
-- day -11: 61,163.01
-- day -10: 61,189.97
-- day -9: 59,740.87
-- day -8: 60,383.51
-- day -7: 60,495.57
-- day -6: 59,858.49
-- day -5: 59,315.85
-- day -4: 59,938.80
-- day -3: 59,539.50
-- day -2: 59,626.54
-- day -1: 58,856.59
-- day -0: 52,396.85
+- day -13: 60,086.00
+- day -12: 61,163.01
+- day -11: 61,189.97
+- day -10: 59,740.87
+- day -9: 60,383.51
+- day -8: 60,495.57
+- day -7: 59,858.49
+- day -6: 59,315.85
+- day -5: 59,938.80
+- day -4: 59,539.50
+- day -3: 59,626.54
+- day -2: 58,856.59
+- day -1: 52,752.73
+- day -0: 48,624.92
 
-Last close-to-close: -10.98%. 14-day range: 16.8% (low 52,396.85, high 61,189.97).
+Last close-to-close: -7.82%. 14-day range: 25.8% (low 48,624.92, high 61,189.97).
 
 ## ATM option chain
   (no chain captured for this snapshot)
