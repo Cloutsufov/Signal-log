@@ -1,4 +1,4 @@
-# Signal request - BTC-USD - 2026-12-04 16:04 ET
+# Signal request - BTC-USD - 2026-12-04 16:33 ET
 
 You are producing ONE directional call for a personal, paper-traded research
 log. It will be scored against real option prices in 1 trading day(s).
@@ -28,9 +28,9 @@ That is intentional.
 - day -3: 59,626.54
 - day -2: 58,856.59
 - day -1: 52,752.73
-- day -0: 48,624.92
+- day -0: 48,029.27
 
-Last close-to-close: -7.82%. 14-day range: 25.8% (low 48,624.92, high 61,189.97).
+Last close-to-close: -8.95%. 14-day range: 27.4% (low 48,029.27, high 61,189.97).
 
 ## ATM option chain
   (no chain captured for this snapshot)
