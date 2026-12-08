@@ -92,13 +92,6 @@
       "filter": false
     },
     {
-      "source": "CoinDesk",
-      "tier": "press",
-      "lean": "crypto",
-      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
-      "filter": false
-    },
-    {
       "source": "Cointelegraph",
       "tier": "press",
       "lean": "crypto",
