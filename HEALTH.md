@@ -1,52 +1,52 @@
 # Last run
 
-`2026-12-14 21:46 UTC` · trigger: `*/30 * * * *`
+`2026-12-15 10:07 UTC` · trigger: `17 12 * * 1`
 
 ```
-trigger: action=(none) schedule=*/30 * * * *
-ET now:  2026-12-14 16:46 (postclose)
-plan:    4 step(s)
-  - fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  - fetch_news.py
-  - score.py
+trigger: action=(none) schedule=17 12 * * 1
+ET now:  2026-12-15 05:07 (premarket)
+plan:    2 step(s)
+  - doctor.py --prune
   - build_site.py
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  ok  BTC-USD: 46406.305 via coinbase (-3.06%)
-  ok  ETH-USD: 1425.535 via coinbase (-3.37%)
+$ /home/runner/work/Signal-log/Signal-log/scripts/doctor.py --prune
+=== quotes ===
+  OK    coinbase BTC-USD                     158ms  spot 44974.155
+  OK    coinbase ETH-USD                     120ms  spot 1375.785
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_news.py
-  ok    Fed - Monetary Policy    15 items, 1 new
-  ok    SEC Press                25 items, 2 new
-  ok    BEA News                 51 items, 0 new
-  ok    NPR Business             10 items, 0 new
-  ok    CNBC Top News            11 items, 10 new
-  ok    CNBC Markets             30 items, 2 new
-  ok    MarketWatch              10 items, 8 new
-  ok    Fox Business             25 items, 0 new
-  ok    BBC Business             54 items, 4 new
-  ok    Al Jazeera               5 items, 5 new
-  ok    DW Business              20 items, 0 new
-  ok    Cointelegraph            30 items, 11 new
-  ok    Fed - Speeches           15 items, 0 new
-  ok    Fed - Enforcement        15 items, 0 new
-  ok    EIA Today in Energy      18 items, 1 new
-  ok    AP Business (Google)     0 items, 0 new
+=== options ===
 
-16 feeds alive, 0 dead, 44 new headlines, 39 filtered as off-topic, 0 purged from history
-dead: none
+=== news feeds ===
+  OK    Fed - Monetary Policy [data]         108ms  15 items | Federal Reserve issues FOMC statement
+  OK    SEC Press [data]                     111ms  25 items | SEC Approves 2027 PCAOB Budget and Accountin
+  OK    BEA News [data]                      241ms  51 items | Real Personal Consumption Expenditures by St
+  OK    NPR Business [left]                  178ms  10 items | 'Very random': Trump's Truth Social venture 
+  OK    CNBC Top News [center]               207ms  30 items | Nvidia shares erase all gains since Jensen H
+  OK    CNBC Markets [center]                 94ms  30 items | China's economy shows continued weakness in 
+  OK    MarketWatch [center]                  79ms  10 items | Why Oracle’s earnings beat could bring good 
+  OK    Fox Business [right]                 216ms  25 items | Nissan to invest $1.4B in US plants for next
+  OK    BBC Business [intl]                  349ms  56 items | Car finance compensation delay fears after k
+  OK    Al Jazeera [intl]                    230ms  25 items | Photos: Rescue teams race to save trapped co
+  OK    DW Business [intl]                   502ms  20 items | How China's WTO membership changed global tr
+  OK    Cointelegraph [crypto]                86ms  30 items | Crypto hackers shatter theft records with $9
+  OK    Fed - Speeches [data]                108ms  15 items | Cook, Continuous Improvement in Financial St
+  OK    Fed - Enforcement [data]              89ms  15 items | Federal Reserve Board issues enforcement act
+  OK    EIA Today in Energy [data]           408ms  18 items | In-state refineries supply most of the trans
+  OK    AP Business (Google) [center]        191ms  0 items | EMPTY
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/score.py
-no matured calls to score
+=== summary ===
+  quotes:  2/2 provider+symbol combinations alive
+  options: 0/0 chains alive - scoring degrades to spot-only
+  news:    16/16 feeds alive
 
---- record ---
-  BTC-USD    1 calls | direction   0.0% | avg option P&L n/a | profitable 0/1
-  reminder: option P&L is marked mid-to-mid. Reality is worse.
+  NOTE: without a chain, calls still record and score on spot,
+  but option P&L will be blank. That is a degraded mode, not a
+  broken one. Check if Yahoo now requires a cookie+crumb.
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,013 bytes)
-wrote docs/record.html (13,410 bytes)
-wrote docs/news.html (43,381 bytes)
+wrote docs/index.html (20,083 bytes)
+wrote docs/record.html (13,474 bytes)
+wrote docs/news.html (43,494 bytes)
 
 done
 ```
