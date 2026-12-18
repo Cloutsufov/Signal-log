@@ -1,9 +1,9 @@
 # Last run
 
-`2026-12-17 23:46 UTC` · trigger: `30 20 * * 1-5`
+`2026-12-18 00:50 UTC` · trigger: `30 21 * * 1-5`
 
 ```
-trigger: action=(none) schedule=30 20 * * 1-5
-ET now:  2026-12-17 18:46 (postclose)
+trigger: action=(none) schedule=30 21 * * 1-5
+ET now:  2026-12-17 19:50 (postclose)
 nothing to do for this trigger - exiting clean
 ```
