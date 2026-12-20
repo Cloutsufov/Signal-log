@@ -1,10 +1,10 @@
 # Last run
 
-`2026-12-20 14:55 UTC` · trigger: `*/30 * * * *`
+`2026-12-20 18:57 UTC` · trigger: `*/30 * * * *`
 
 ```
 trigger: action=(none) schedule=*/30 * * * *
-ET now:  2026-12-20 09:55 (weekend)
+ET now:  2026-12-20 13:57 (weekend)
 plan:    4 step(s)
   - fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
   - fetch_news.py
@@ -12,28 +12,28 @@ plan:    4 step(s)
   - build_site.py
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  ok  BTC-USD: 46127.58 via coinbase (-2.39%)
-  ok  ETH-USD: 1524.01 via coinbase (-2.24%)
+  ok  BTC-USD: 46849.3 via coinbase (+0.04%)
+  ok  ETH-USD: 1551.63 via coinbase (+0.49%)
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/fetch_news.py
   ok    Fed - Monetary Policy    15 items, 0 new
   ok    SEC Press                25 items, 0 new
   ok    BEA News                 51 items, 0 new
-  ok    NPR Business             10 items, 2 new
-  ok    CNBC Top News            17 items, 4 new
+  ok    NPR Business             10 items, 0 new
+  ok    CNBC Top News            16 items, 2 new
   ok    CNBC Markets             30 items, 0 new
-  ok    MarketWatch              10 items, 2 new
+  ok    MarketWatch              10 items, 1 new
   ok    Fox Business             25 items, 0 new
-  ok    BBC Business             49 items, 2 new
-  ok    Al Jazeera               7 items, 7 new
+  ok    BBC Business             49 items, 0 new
+  ok    Al Jazeera               4 items, 3 new
   ok    DW Business              20 items, 0 new
-  ok    Cointelegraph            30 items, 3 new
+  ok    Cointelegraph            30 items, 0 new
   ok    Fed - Speeches           15 items, 0 new
   ok    Fed - Enforcement        15 items, 0 new
   DEAD  EIA Today in Energy      FetchError: GET https://www.eia.gov/rss/todayinenergy.xml failed: HTTP 403 Forbidden :: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;www&#46;eia&#46;gov&#47;rss&#47;todayinenergy&#46;xml" on this 
   ok    AP Business (Google)     0 items, 0 new
 
-15 feeds alive, 1 dead, 20 new headlines, 31 filtered as off-topic, 0 purged from history
+15 feeds alive, 1 dead, 6 new headlines, 35 filtered as off-topic, 0 purged from history
 dead: EIA Today in Energy(FetchError)
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/score.py
@@ -44,9 +44,9 @@ no matured calls to score
   reminder: option P&L is marked mid-to-mid. Reality is worse.
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,014 bytes)
+wrote docs/index.html (20,006 bytes)
 wrote docs/record.html (13,410 bytes)
-wrote docs/news.html (43,403 bytes)
+wrote docs/news.html (43,431 bytes)
 
 done
 ```
