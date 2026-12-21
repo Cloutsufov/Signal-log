@@ -1,5 +1,5 @@
-trigger: action=(none) schedule=30 12 * * 1-5
-ET now:  2026-12-21 16:13 (postclose)
+trigger: action=(none) schedule=30 13 * * 1-5
+ET now:  2026-12-21 16:46 (postclose)
 plan:    4 step(s)
   - fetch_market.py --class equity --symbols SPY,QQQ,IWM
   - score.py
@@ -23,7 +23,7 @@ no matured calls to score
 $ /home/runner/work/Signal-log/Signal-log/scripts/make_prompt.py --symbol BTC-USD
 
 [written to /home/runner/work/Signal-log/Signal-log/PROMPT.md - snapshot id 1650]
-# Signal request - BTC-USD - 2026-12-21 16:13 ET
+# Signal request - BTC-USD - 2026-12-21 16:46 ET
 
 You are producing ONE directional call for a personal, paper-traded research
 log. It will be scored against real option prices in 1 trading day(s).
@@ -53,9 +53,9 @@ That is intentional.
 - day -3: 45,696.65
 - day -2: 47,045.29
 - day -1: 46,402.85
-- day -0: 44,851.88
+- day -0: 44,764.43
 
-Last close-to-close: -3.34%. 14-day range: 14.7% (low 43,982.33, high 50,438.99).
+Last close-to-close: -3.53%. 14-day range: 14.7% (low 43,982.33, high 50,438.99).
 
 ## ATM option chain
   (no chain captured for this snapshot)
@@ -80,8 +80,8 @@ Rules:
 
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,081 bytes)
+wrote docs/index.html (20,073 bytes)
 wrote docs/record.html (13,468 bytes)
-wrote docs/news.html (43,312 bytes)
+wrote docs/news.html (43,313 bytes)
 
 done
