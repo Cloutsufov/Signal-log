@@ -113,13 +113,6 @@
       "url": "https://www.federalreserve.gov/feeds/press_enforcement.xml"
     },
     {
-      "source": "EIA Today in Energy",
-      "tier": "primary",
-      "lean": "data",
-      "filter": false,
-      "url": "https://www.eia.gov/rss/todayinenergy.xml"
-    },
-    {
       "source": "AP Business (Google)",
       "tier": "press",
       "lean": "center",
