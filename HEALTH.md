@@ -1,53 +1,91 @@
 # Last run
 
-`2026-12-21 21:07 UTC` · trigger: `17 12 * * 1`
+`2026-12-21 21:13 UTC` · trigger: `30 12 * * 1-5`
 
 ```
-trigger: action=(none) schedule=17 12 * * 1
-ET now:  2026-12-21 16:06 (postclose)
-plan:    2 step(s)
-  - doctor.py --prune
+trigger: action=(none) schedule=30 12 * * 1-5
+ET now:  2026-12-21 16:13 (postclose)
+plan:    4 step(s)
+  - fetch_market.py --class equity --symbols SPY,QQQ,IWM
+  - score.py
+  - make_prompt.py --symbol BTC-USD
   - build_site.py
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/doctor.py --prune
-=== quotes ===
-  OK    coinbase BTC-USD                     281ms  spot 44847.59
-  OK    coinbase ETH-USD                     205ms  spot 1474.0
+$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class equity --symbols SPY,QQQ,IWM
+FATAL: every symbol failed - check scripts/doctor.py output
+  FAIL SPY: quote failed: all providers failed for SPY: tradier: no TRADIER_TOKEN set | finnhub: no FINNHUB_KEY set | twelvedata: no TWELVEDATA_KEY set | yahoo-q1: HTTP 429 | yahoo-q2: HTTP 429 | stooq-daily: 'Close'
+  FAIL QQQ: quote failed: all providers failed for QQQ: tradier: no TRADIER_TOKEN set | finnhub: no FINNHUB_KEY set | twelvedata: no TWELVEDATA_KEY set | yahoo-q1: HTTP 429 | yahoo-q2: HTTP 429 | stooq-daily: 'Close'
+  FAIL IWM: quote failed: all providers failed for IWM: tradier: no TRADIER_TOKEN set | finnhub: no FINNHUB_KEY set | twelvedata: no TWELVEDATA_KEY set | yahoo-q1: HTTP 429 | yahoo-q2: HTTP 429 | stooq-daily: 'Close'
+  -> exit 1  (tolerated)
 
-=== options ===
+$ /home/runner/work/Signal-log/Signal-log/scripts/score.py
+no matured calls to score
 
-=== news feeds ===
-  OK    Fed - Monetary Policy [data]         231ms  15 items | Federal Reserve issues FOMC statement
-  OK    SEC Press [data]                     283ms  25 items | SEC Charges Broad Street Capital Markets, It
-  OK    BEA News [data]                      258ms  51 items | U.S. International Transactions and Investme
-  OK    NPR Business [left]                  109ms  10 items | Struggling Americans turn to 'buy now, pay l
-  OK    CNBC Top News [center]               164ms  30 items | Anthropic and OpenAI announce new models as 
-  OK    CNBC Markets [center]                 93ms  30 items | Japan raises rates to fresh 31-year high as 
-  OK    MarketWatch [center]                 115ms  10 items | I put $5,000 in a 529 plan for my nephew — h
-  OK    Fox Business [right]                 192ms  25 items | How to claim a share of Apple’s $250M Siri s
-  OK    BBC Business [intl]                  163ms  49 items | China vows measures against US laws to restr
-  OK    Al Jazeera [intl]                    164ms  25 items | Spain’s traffic authority hit by cyberattack
-  OK    DW Business [intl]                  2579ms  20 items | What Trump's TRIPP trade corridor means for 
-  OK    Cointelegraph [crypto]               108ms  30 items | AI models cast doubt on agentic payments gai
-  OK    Fed - Speeches [data]                110ms  15 items | Bowman, Opening Remarks
-  OK    Fed - Enforcement [data]             107ms  15 items | Federal Reserve Board announces termination 
-  DEAD  EIA Today in Energy [data]            96ms  HTTP 403: GET https://www.eia.gov/rss/todayinenergy.xml failed: HTTP 403 Forbidden :: <HTML><HEAD> <TITLE>Access Denied<
-  OK    AP Business (Google) [center]        252ms  0 items | EMPTY
+--- record ---
+  BTC-USD    1 calls | direction   0.0% | avg option P&L n/a | profitable 0/1
+  reminder: option P&L is marked mid-to-mid. Reality is worse.
 
-=== summary ===
-  quotes:  2/2 provider+symbol combinations alive
-  options: 0/0 chains alive - scoring degrades to spot-only
-  news:    15/16 feeds alive
-  PRUNED 1 dead feed(s) from sources.json:
-    EIA Today in Energy
-  (one bad run can remove a good feed - revert the commit if a source you want disappears)
+$ /home/runner/work/Signal-log/Signal-log/scripts/make_prompt.py --symbol BTC-USD
 
-  NOTE: without a chain, calls still record and score on spot,
-  but option P&L will be blank. That is a degraded mode, not a
-  broken one. Check if Yahoo now requires a cookie+crumb.
+[written to /home/runner/work/Signal-log/Signal-log/PROMPT.md - snapshot id 1650]
+# Signal request - BTC-USD - 2026-12-21 16:13 ET
+
+You are producing ONE directional call for a personal, paper-traded research
+log. It will be scored against real option prices in 1 trading day(s).
+You have no news, no sentiment, no outside context - only the numbers below.
+That is intentional.
+
+## Snapshot
+- Symbol: BTC-USD (crypto)
+- Spot: 45208.53
+- Previous close: 46679.21
+- Day change: -3.15%
+- Data provider: coinbase
+- Session: 24h
+- Snapshot time (UTC): 2026-12-21T17:01:01+00:00
+
+## Recent closes
+- day -13: 47,283.62
+- day -12: 50,438.99
+- day -11: 46,884.03
+- day -10: 46,934.52
+- day -9: 47,606.49
+- day -8: 47,568.40
+- day -7: 45,702.56
+- day -6: 44,237.80
+- day -5: 43,982.33
+- day -4: 44,770.85
+- day -3: 45,696.65
+- day -2: 47,045.29
+- day -1: 46,402.85
+- day -0: 44,851.88
+
+Last close-to-close: -3.34%. 14-day range: 14.7% (low 43,982.33, high 50,438.99).
+
+## ATM option chain
+  (no chain captured for this snapshot)
+
+## Your track record on BTC-USD
+1 scored calls | direction correct 0%
+
+## Output - JSON only, nothing else
+{
+  "direction": "up" | "down" | "flat",
+  "confidence": 1-5,
+  "horizon_days": 1,
+  "rationale": "<=60 words, cite the specific numbers above that drove this",
+  "invalidation": "the price level or condition that proves this call wrong"
+}
+
+Rules:
+- confidence 4 or 5 requires a concrete, stated reason from the data above.
+- "flat" is a legitimate and often correct answer. Use it.
+- If the chain is missing or the spread is wide, say so and lower confidence.
+- Do not hedge into meaninglessness. The log needs a falsifiable call.
+
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,075 bytes)
+wrote docs/index.html (20,081 bytes)
 wrote docs/record.html (13,468 bytes)
 wrote docs/news.html (43,312 bytes)
 
