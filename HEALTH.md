@@ -1,10 +1,10 @@
 # Last run
 
-`2026-12-28 07:04 UTC` · trigger: `*/30 * * * *`
+`2026-12-28 17:58 UTC` · trigger: `*/30 * * * *`
 
 ```
 trigger: action=(none) schedule=*/30 * * * *
-ET now:  2026-12-28 02:04 (premarket)
+ET now:  2026-12-28 12:58 (open)
 plan:    4 step(s)
   - fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
   - fetch_news.py
@@ -12,27 +12,27 @@ plan:    4 step(s)
   - build_site.py
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  ok  BTC-USD: 48447.27 via coinbase (-2.26%)
-  ok  ETH-USD: 1548.35 via coinbase (-2.60%)
+  ok  BTC-USD: 48554.24 via coinbase (-3.16%)
+  ok  ETH-USD: 1542.36 via coinbase (-4.11%)
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/fetch_news.py
   ok    Fed - Monetary Policy    15 items, 0 new
   ok    SEC Press                25 items, 0 new
-  ok    BEA News                 52 items, 1 new
+  ok    BEA News                 52 items, 0 new
   ok    NPR Business             10 items, 0 new
-  ok    CNBC Top News            12 items, 3 new
+  ok    CNBC Top News            15 items, 6 new
   ok    CNBC Markets             30 items, 0 new
-  ok    MarketWatch              10 items, 0 new
+  ok    MarketWatch              10 items, 6 new
   ok    Fox Business             25 items, 1 new
-  ok    BBC Business             50 items, 2 new
-  ok    Al Jazeera               4 items, 3 new
+  ok    BBC Business             50 items, 0 new
+  ok    Al Jazeera               5 items, 5 new
   ok    DW Business              20 items, 1 new
-  ok    Cointelegraph            30 items, 3 new
+  ok    Cointelegraph            30 items, 11 new
   ok    Fed - Speeches           15 items, 0 new
   ok    Fed - Enforcement        15 items, 0 new
   ok    AP Business (Google)     0 items, 0 new
 
-15 feeds alive, 0 dead, 14 new headlines, 39 filtered as off-topic, 0 purged from history
+15 feeds alive, 0 dead, 30 new headlines, 35 filtered as off-topic, 0 purged from history
 dead: none
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/score.py
@@ -45,7 +45,7 @@ no matured calls to score
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
 wrote docs/index.html (20,004 bytes)
 wrote docs/record.html (13,410 bytes)
-wrote docs/news.html (43,015 bytes)
+wrote docs/news.html (43,040 bytes)
 
 done
 ```
