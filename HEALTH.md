@@ -1,51 +1,51 @@
 # Last run
 
-`2026-12-28 17:58 UTC` · trigger: `*/30 * * * *`
+`2026-12-28 22:34 UTC` · trigger: `17 12 * * 1`
 
 ```
-trigger: action=(none) schedule=*/30 * * * *
-ET now:  2026-12-28 12:58 (open)
-plan:    4 step(s)
-  - fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  - fetch_news.py
-  - score.py
+trigger: action=(none) schedule=17 12 * * 1
+ET now:  2026-12-28 17:34 (postclose)
+plan:    2 step(s)
+  - doctor.py --prune
   - build_site.py
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
-  ok  BTC-USD: 48554.24 via coinbase (-3.16%)
-  ok  ETH-USD: 1542.36 via coinbase (-4.11%)
+$ /home/runner/work/Signal-log/Signal-log/scripts/doctor.py --prune
+=== quotes ===
+  OK    coinbase BTC-USD                     173ms  spot 48470.19
+  OK    coinbase ETH-USD                     170ms  spot 1552.14
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_news.py
-  ok    Fed - Monetary Policy    15 items, 0 new
-  ok    SEC Press                25 items, 0 new
-  ok    BEA News                 52 items, 0 new
-  ok    NPR Business             10 items, 0 new
-  ok    CNBC Top News            15 items, 6 new
-  ok    CNBC Markets             30 items, 0 new
-  ok    MarketWatch              10 items, 6 new
-  ok    Fox Business             25 items, 1 new
-  ok    BBC Business             50 items, 0 new
-  ok    Al Jazeera               5 items, 5 new
-  ok    DW Business              20 items, 1 new
-  ok    Cointelegraph            30 items, 11 new
-  ok    Fed - Speeches           15 items, 0 new
-  ok    Fed - Enforcement        15 items, 0 new
-  ok    AP Business (Google)     0 items, 0 new
+=== options ===
 
-15 feeds alive, 0 dead, 30 new headlines, 35 filtered as off-topic, 0 purged from history
-dead: none
+=== news feeds ===
+  OK    Fed - Monetary Policy [data]          55ms  15 items | Federal Reserve issues FOMC statement
+  OK    SEC Press [data]                      94ms  25 items | SEC Charges Broad Street Capital Markets, It
+  OK    BEA News [data]                      465ms  52 items | Personal Income and Outlays, November 2026
+  OK    NPR Business [left]                  108ms  10 items | Crashes on a Louisiana road have grown by 3,
+  OK    CNBC Top News [center]               263ms  30 items | Trump says Cuba posed ‘direct threat to our 
+  OK    CNBC Markets [center]                172ms  30 items | From a Kospi boom to K-pop AI: How the techn
+  OK    MarketWatch [center]                  63ms  10 items | Trump calls the Fed America’s biggest enemy.
+  OK    Fox Business [right]                  95ms  25 items | Stocks edge lower on renewed AI trade concer
+  OK    BBC Business [intl]                  190ms  50 items | 'I'm not a size 10!' - Your rights to return
+  OK    Al Jazeera [intl]                    185ms  25 items | 75,000 Palestinians killed in Israel’s genoc
+  OK    DW Business [intl]                   639ms  20 items | Why Cuba's economy is collapsing
+  OK    Cointelegraph [crypto]                87ms  30 items | Here’s what happened in crypto today
+  OK    Fed - Speeches [data]                124ms  15 items | Bowman, Opening Remarks
+  OK    Fed - Enforcement [data]             128ms  15 items | Federal Reserve Board announces termination 
+  OK    AP Business (Google) [center]        178ms  0 items | EMPTY
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/score.py
-no matured calls to score
+=== summary ===
+  quotes:  2/2 provider+symbol combinations alive
+  options: 0/0 chains alive - scoring degrades to spot-only
+  news:    15/15 feeds alive
 
---- record ---
-  BTC-USD    1 calls | direction   0.0% | avg option P&L n/a | profitable 0/1
-  reminder: option P&L is marked mid-to-mid. Reality is worse.
+  NOTE: without a chain, calls still record and score on spot,
+  but option P&L will be blank. That is a degraded mode, not a
+  broken one. Check if Yahoo now requires a cookie+crumb.
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,004 bytes)
-wrote docs/record.html (13,410 bytes)
-wrote docs/news.html (43,040 bytes)
+wrote docs/index.html (20,066 bytes)
+wrote docs/record.html (13,468 bytes)
+wrote docs/news.html (43,116 bytes)
 
 done
 ```
