@@ -1,20 +1,39 @@
 # Last run
 
-`2026-12-31 20:38 UTC` · trigger: `30 13 * * 1-5`
+`2027-01-01 00:50 UTC` · trigger: `*/30 * * * *`
 
 ```
-trigger: action=(none) schedule=30 13 * * 1-5
-ET now:  2026-12-31 15:38 (open)
+trigger: action=(none) schedule=*/30 * * * *
+ET now:  2026-12-31 19:50 (postclose)
 plan:    4 step(s)
-  - fetch_market.py --class equity --symbols SPY,QQQ,IWM
+  - fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
+  - fetch_news.py
   - score.py
-  - make_prompt.py --symbol BTC-USD
   - build_site.py
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class equity --symbols SPY,QQQ,IWM
-  FAIL SPY: quote failed: all providers failed for SPY: tradier: no TRADIER_TOKEN set | finnhub: no FINNHUB_KEY set | twelvedata: no TWELVEDATA_KEY set | yahoo-q1: HTTP 429 | yahoo-q2: HTTP 429 | stooq-daily: 'Close'
-  ok  QQQ: 662.56 via yahoo-query1 (-2.17%) chain=FAILED(FetchError)
-  FAIL IWM: quote failed: all providers failed for IWM: tradier: no TRADIER_TOKEN set | finnhub: no FINNHUB_KEY set | twelvedata: no TWELVEDATA_KEY set | yahoo-q1: HTTP 429 | yahoo-q2: HTTP 429 | stooq-daily: 'Close'
+$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_market.py --class crypto --symbols BTC-USD,ETH-USD
+  ok  BTC-USD: 49140.44 via coinbase (-3.62%)
+  ok  ETH-USD: 1592.22 via coinbase (-2.61%)
+
+$ /home/runner/work/Signal-log/Signal-log/scripts/fetch_news.py
+  ok    Fed - Monetary Policy    15 items, 0 new
+  ok    SEC Press                25 items, 0 new
+  ok    BEA News                 52 items, 0 new
+  ok    NPR Business             10 items, 2 new
+  ok    CNBC Top News            21 items, 3 new
+  ok    CNBC Markets             30 items, 0 new
+  ok    MarketWatch              10 items, 3 new
+  ok    Fox Business             25 items, 0 new
+  ok    BBC Business             49 items, 0 new
+  ok    Al Jazeera               4 items, 3 new
+  ok    DW Business              20 items, 0 new
+  ok    Cointelegraph            30 items, 0 new
+  ok    Fed - Speeches           15 items, 0 new
+  ok    Fed - Enforcement        15 items, 0 new
+  ok    AP Business (Google)     0 items, 0 new
+
+15 feeds alive, 0 dead, 11 new headlines, 30 filtered as off-topic, 0 purged from history
+dead: none
 
 $ /home/runner/work/Signal-log/Signal-log/scripts/score.py
 no matured calls to score
@@ -23,69 +42,10 @@ no matured calls to score
   BTC-USD    1 calls | direction   0.0% | avg option P&L n/a | profitable 0/1
   reminder: option P&L is marked mid-to-mid. Reality is worse.
 
-$ /home/runner/work/Signal-log/Signal-log/scripts/make_prompt.py --symbol BTC-USD
-
-[written to /home/runner/work/Signal-log/Signal-log/PROMPT.md - snapshot id 1730]
-# Signal request - BTC-USD - 2026-12-31 15:38 ET
-
-You are producing ONE directional call for a personal, paper-traded research
-log. It will be scored against real option prices in 1 trading day(s).
-You have no news, no sentiment, no outside context - only the numbers below.
-That is intentional.
-
-## Snapshot
-- Symbol: BTC-USD (crypto)
-- Spot: 49130.57
-- Previous close: 48352.77
-- Day change: +1.61%
-- Data provider: coinbase
-- Session: 24h
-- Snapshot time (UTC): 2026-12-31T19:10:06+00:00
-
-## Recent closes
-- day -13: 45,696.65
-- day -12: 47,045.29
-- day -11: 46,402.85
-- day -10: 44,995.99
-- day -9: 47,976.41
-- day -8: 47,002.85
-- day -7: 49,181.35
-- day -6: 49,873.28
-- day -5: 49,303.86
-- day -4: 49,249.08
-- day -3: 48,964.52
-- day -2: 48,029.25
-- day -1: 49,949.03
-- day -0: 49,213.10
-
-Last close-to-close: -1.47%. 14-day range: 11.0% (low 44,995.99, high 49,949.03).
-
-## ATM option chain
-  (no chain captured for this snapshot)
-
-## Your track record on BTC-USD
-1 scored calls | direction correct 0%
-
-## Output - JSON only, nothing else
-{
-  "direction": "up" | "down" | "flat",
-  "confidence": 1-5,
-  "horizon_days": 1,
-  "rationale": "<=60 words, cite the specific numbers above that drove this",
-  "invalidation": "the price level or condition that proves this call wrong"
-}
-
-Rules:
-- confidence 4 or 5 requires a concrete, stated reason from the data above.
-- "flat" is a legitimate and often correct answer. Use it.
-- If the chain is missing or the spread is wide, say so and lower confidence.
-- Do not hedge into meaninglessness. The log needs a falsifiable call.
-
-
 $ /home/runner/work/Signal-log/Signal-log/scripts/build_site.py
-wrote docs/index.html (20,024 bytes)
-wrote docs/record.html (13,411 bytes)
-wrote docs/news.html (43,162 bytes)
+wrote docs/index.html (20,025 bytes)
+wrote docs/record.html (13,410 bytes)
+wrote docs/news.html (42,893 bytes)
 
 done
 ```
